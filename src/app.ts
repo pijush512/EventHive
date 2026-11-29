@@ -1,8 +1,13 @@
 import express, { type Request, type Response } from 'express';
+import { globalErrorHandler, notFoundHandler } from './middleware/error.middleware';
+import authRoutes from "./modules/auth/auth.route.js";
 
 const app = express();
 
 app.use(express.json());
+
+
+
 
 app.get("/", (req: Request, res: Response) => {
     res.status(200).json({
@@ -13,13 +18,9 @@ app.get("/", (req: Request, res: Response) => {
 
 });
 
-app.post("/api/v1/user", (req, res) => {
-    const body = req.body;
-    res.status(200).json({
-        success:true,
-        message: "User created successfully!!",
-        data: body
-    });
-})
+app.use("/api/v1/auth", authRoutes);
+
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
 export default app;
