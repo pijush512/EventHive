@@ -1,6 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import { globalErrorHandler, notFoundHandler } from './middleware/error.middleware';
-import authRoutes from "./modules/auth/auth.route.js";
+import authRoutes from "./modules/auth/auth.route";
+import eventRoute from "./modules/events/event.route";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/events", eventRoute);
 
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
