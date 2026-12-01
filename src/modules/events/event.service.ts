@@ -259,10 +259,7 @@ export const deleteEventService = async (
 
   const confirmedCount = Number(confirmedBookingsResult.rows[0]?.count ?? 0);
   if (confirmedCount > 0) {
-    throw new AppError(
-      400,
-      "Cannot delete event with confirmed bookings",
-    );
+    throw new AppError(400, "Cannot delete event with confirmed bookings");
   }
 
   await pool.query(

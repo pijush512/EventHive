@@ -11,14 +11,14 @@ import { AppError } from "../../utils/app-error";
 export const createBookingController = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const parsed = createBookingSchema.safeParse(req.body);
     if (!parsed.success) {
       throw new AppError(
         400,
-        parsed.error.issues[0]?.message || "Invalid booking payload"
+        parsed.error.issues[0]?.message || "Invalid booking payload",
       );
     }
 
@@ -37,7 +37,7 @@ export const createBookingController = async (
 export const getBookingsController = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const bookings = await getBookingsService(req.user!.id, req.user!.role);
@@ -55,7 +55,7 @@ export const getBookingsController = async (
 export const cancelBookingController = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const bookingId = Number(req.params.id);

@@ -13,13 +13,13 @@ router.get(
   "/",
   authenticate,
   authorize("attendee", "organizer"),
-  getBookingsController
+  getBookingsController,
 );
 router.patch(
   "/:id/cancel",
   authenticate,
   authorize("attendee"),
-  cancelBookingController
+  cancelBookingController,
 );
 
 export default router;

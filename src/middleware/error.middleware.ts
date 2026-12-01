@@ -22,7 +22,7 @@ export const globalErrorHandler = (
       ...(err.errors ? { errors: err.errors } : {}),
     });
     return;
-  };
+  }
 
   console.error("Unhandled Error:", err);
 

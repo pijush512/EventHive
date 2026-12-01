@@ -4,7 +4,7 @@ import type { ICreateBookingPayload } from "./booking.interface";
 
 export const createBookingService = async (
   attendeeId: number,
-  payload: ICreateBookingPayload
+  payload: ICreateBookingPayload,
 ) => {
   const client = await pool.connect();
 
@@ -16,7 +16,7 @@ export const createBookingService = async (
        FROM events
        WHERE id = $1
        FOR UPDATE`,
-      [payload.event_id]
+      [payload.event_id],
     );
 
     if (eventResult.rowCount === 0) {
@@ -30,23 +30,28 @@ export const createBookingService = async (
     }
 
     if (new Date(event.date).getTime() < Date.now()) {
-      throw new AppError(400, "Cannot book tickets for an event that has already passed");
+      throw new AppError(
+        400,
+        "Cannot book tickets for an event that has already passed",
+      );
     }
 
     if (event.available_seats < payload.tickets_booked) {
       throw new AppError(
         400,
-        `Only ${event.available_seats} seat(s) available for this event`
+        `Only ${event.available_seats} seat(s) available for this event`,
       );
     }
 
-    const totalPrice = (Number(event.price) * payload.tickets_booked).toFixed(2);
+    const totalPrice = (Number(event.price) * payload.tickets_booked).toFixed(
+      2,
+    );
 
     const bookingResult = await client.query(
       `INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status)
        VALUES ($1, $2, $3, $4, 'confirmed')
        RETURNING id, event_id, attendee_id, tickets_booked, total_price, status, created_at, updated_at`,
-      [payload.event_id, attendeeId, payload.tickets_booked, totalPrice]
+      [payload.event_id, attendeeId, payload.tickets_booked, totalPrice],
     );
 
     await client.query(
@@ -54,7 +59,7 @@ export const createBookingService = async (
        SET available_seats = available_seats - $1,
            updated_at = NOW()
        WHERE id = $2`,
-      [payload.tickets_booked, payload.event_id]
+      [payload.tickets_booked, payload.event_id],
     );
 
     await client.query("COMMIT");
@@ -85,7 +90,7 @@ export const getBookingsService = async (userId: number, _role: string) => {
      JOIN events e ON b.event_id = e.id
      WHERE b.attendee_id = $1
      ORDER BY b.created_at DESC`,
-    [userId]
+    [userId],
   );
 
   return result.rows;
@@ -93,7 +98,7 @@ export const getBookingsService = async (userId: number, _role: string) => {
 
 export const cancelBookingService = async (
   bookingId: number,
-  attendeeId: number
+  attendeeId: number,
 ) => {
   const client = await pool.connect();
 
@@ -113,7 +118,7 @@ export const cancelBookingService = async (
        JOIN events e ON b.event_id = e.id
        WHERE b.id = $1
        FOR UPDATE OF b`,
-      [bookingId]
+      [bookingId],
     );
 
     if (bookingResult.rowCount === 0) {
@@ -133,7 +138,7 @@ export const cancelBookingService = async (
     if (new Date(booking.event_date).getTime() < Date.now()) {
       throw new AppError(
         400,
-        "Cannot cancel a booking after the event has already passed"
+        "Cannot cancel a booking after the event has already passed",
       );
     }
 
@@ -143,7 +148,7 @@ export const cancelBookingService = async (
            updated_at = NOW()
        WHERE id = $1
        RETURNING id, event_id, attendee_id, tickets_booked, total_price, status, created_at, updated_at`,
-      [bookingId]
+      [bookingId],
     );
 
     await client.query(
@@ -151,7 +156,7 @@ export const cancelBookingService = async (
        SET available_seats = available_seats + $1,
            updated_at = NOW()
        WHERE id = $2`,
-      [booking.tickets_booked, booking.event_id]
+      [booking.tickets_booked, booking.event_id],
     );
 
     await client.query("COMMIT");

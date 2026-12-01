@@ -4,7 +4,6 @@ import { pool } from "../../config/db.js";
 import { AppError } from "../../utils/app-error.js";
 import type { LoginInput, SignupInput } from "./auth.interface.js";
 
-
 type ExpiresInValue = NonNullable<SignOptions["expiresIn"]>;
 
 const signToken = (payload: { id: number; role: string }): string => {

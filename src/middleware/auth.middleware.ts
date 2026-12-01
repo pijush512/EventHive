@@ -14,10 +14,8 @@ export const authenticate = (
       throw new AppError(401, "Authorization token is missing or invalid");
     }
 
-    const token = authHeader.startsWith("Bearer ")
-      ? authHeader.slice(7).trim()
-      : authHeader.trim();
-
+    const token = authHeader.startsWith("Bearer ")? 
+    authHeader.slice(7).trim() : authHeader.trim();
     if (!token) {
       throw new AppError(401, "Authorization token is missing");
     }
@@ -34,6 +32,7 @@ export const authenticate = (
     };
 
     next();
+    
   } catch (error) {
     if (error instanceof AppError) {
       next(error);
