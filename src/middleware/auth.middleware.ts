@@ -10,11 +10,14 @@ export const authenticate = (
 ) => {
   try {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    if (!authHeader || !authHeader.trim()) {
       throw new AppError(401, "Authorization token is missing or invalid");
     }
 
-    const token = authHeader.split(" ")[1];
+    const token = authHeader.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : authHeader.trim();
+
     if (!token) {
       throw new AppError(401, "Authorization token is missing");
     }
