@@ -4,11 +4,13 @@ Backend REST API for managing events and ticket bookings with role-based access 
 
 Links
 --------
-Live Deployment: https://your-live-url.onrender.com
+Live Deployment: https://event-hive-ten-ruddy.vercel.app/
 
-GitHub Repository: https://github.com/yourusername/eventhive-api
+GitHub Repository: https://github.com/pijush512/EventHive
 
-Interview Video: https://drive.google.com/your-video-link
+JWT Authentication Flow: https://drive.google.com/file/d/10NAkr8M-VF5nuHXkDlIzRSsyo6M8AFRS/view?usp=drive_link
+
+SQL Injection & Parameterized Queries: https://drive.google.com/file/d/1xwUgvz0Fd_ZTEy5bpGXOz2yFVACIHtTx/view?usp=drive_link
 
 Tech Stack
 ------------
