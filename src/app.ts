@@ -25,4 +25,4 @@ app.use("/api/v1/bookings", bookingRoutes);
 app.use(notFoundHandler);
 app.use(globalErrorHandler);
 
-export default app;
+export default app; 

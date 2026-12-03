@@ -1,6 +1,17 @@
 import type { NextFunction, Request, Response } from "express";
 import { loginUser, signupUser } from "./auth.service.js";
 import { loginSchema, signupSchema } from "./auth.validation.js";
+import { AppError } from "../../utils/app-error.js";
+
+const formatValidationMessage = (
+  issues: Array<{ path: PropertyKey[]; message: string }>,
+) =>
+  issues
+    .map((issue) => {
+      const field = issue.path.map(String).join(".");
+      return field ? `${field}: ${issue.message}` : issue.message;
+    })
+    .join(", ") || "Validation Error";
 
 export const signupController = async (
   req: Request,
@@ -10,14 +21,7 @@ export const signupController = async (
   try {
     const parsed = signupSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({
-        success: false,
-        message: "Validation Error",
-        errors: parsed.error.issues.map((issue) => ({
-          field: issue.path.join("."),
-          message: issue.message,
-        })),
-      });
+      next(new AppError(400, formatValidationMessage(parsed.error.issues)));
       return;
     }
 
@@ -40,14 +44,7 @@ export const loginController = async (
   try {
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({
-        success: false,
-        message: "Validation Error",
-        errors: parsed.error.issues.map((issue) => ({
-          field: issue.path.join("."),
-          message: issue.message,
-        })),
-      });
+      next(new AppError(400, formatValidationMessage(parsed.error.issues)));
       return;
     }
 
