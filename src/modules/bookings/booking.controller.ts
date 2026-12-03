@@ -67,7 +67,7 @@ export const cancelBookingController = async (
 
     res.status(200).json({
       success: true,
-      message: "Tickets booked successfully",
+      message: "Booking cancelled successfully",
       data: booking,
     });
   } catch (error) {

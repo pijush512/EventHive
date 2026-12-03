@@ -115,7 +115,7 @@ export const cancelBookingService = async (
        FROM bookings b
        JOIN events e ON b.event_id = e.id
        WHERE b.id = $1
-       FOR UPDATE OF b`,
+       FOR UPDATE OF b, e`,
       [bookingId],
     );
 

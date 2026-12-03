@@ -18,7 +18,7 @@ router.get(
 router.patch(
   "/:id/cancel",
   authenticate,
-  authorize("attendee"),
+  authorize("attendee", "organizer"),
   cancelBookingController,
 );
 
