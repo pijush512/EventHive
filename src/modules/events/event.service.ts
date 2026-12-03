@@ -269,4 +269,4 @@ export const deleteEventService = async (
     `,
     [eventId],
   );
-};
+}; 

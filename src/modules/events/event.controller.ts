@@ -144,4 +144,4 @@ export const deleteEventController = async (
   } catch (error) {
     next(error);
   }
-};
+}; 
