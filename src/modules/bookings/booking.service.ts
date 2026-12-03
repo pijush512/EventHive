@@ -43,9 +43,7 @@ export const createBookingService = async (
       );
     }
 
-    const totalPrice = (Number(event.price) * payload.tickets_booked).toFixed(
-      2,
-    );
+    const totalPrice = (Number(event.price) * payload.tickets_booked).toFixed(2);
 
     const bookingResult = await client.query(
       `INSERT INTO bookings (event_id, attendee_id, tickets_booked, total_price, status)
@@ -167,4 +165,4 @@ export const cancelBookingService = async (
   } finally {
     client.release();
   }
-};
+}; 

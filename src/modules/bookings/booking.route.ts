@@ -8,7 +8,7 @@ import { authenticate, authorize } from "../../middleware/auth.middleware";
 
 const router = Router();
 
-router.post("/", authenticate, authorize("attendee"), createBookingController);
+router.post("/", authenticate, authorize("attendee", "organizer"), createBookingController);
 router.get(
   "/",
   authenticate,

@@ -7,3 +7,4 @@ export const createBookingSchema = z.object({
     .int()
     .positive("Tickets booked must be at least 1"),
 });
+ 
