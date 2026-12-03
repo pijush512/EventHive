@@ -38,7 +38,7 @@ export const signupUser = async (payload: SignupInput) => {
      VALUES ($1, $2, $3, $4)
      RETURNING id, name, email, role, created_at, updated_at`,
     [payload.name, normalizedEmail, hashedPassword, role],
-  );
+  ); 
 
   return result.rows[0];
 };

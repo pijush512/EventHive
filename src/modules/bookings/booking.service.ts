@@ -116,7 +116,7 @@ export const cancelBookingService = async (
        JOIN events e ON b.event_id = e.id
        WHERE b.id = $1
        FOR UPDATE OF b, e`,
-      [bookingId],
+      [bookingId], 
     );
 
     if (bookingResult.rowCount === 0) {
