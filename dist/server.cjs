@@ -112,14 +112,12 @@ var signupUser = async (payload) => {
      RETURNING id, name, email, role, created_at, updated_at`,
     [payload.name, normalizedEmail, hashedPassword, role]
   );
-  const user = result.rows[0];
-  const token = signToken({ id: user.id, role: user.role });
-  return { user, token };
+  return result.rows[0];
 };
 var loginUser = async (payload) => {
   const normalizedEmail = payload.email.toLowerCase();
   const result = await pool.query(
-    "SELECT id, name, email, password, role, created_at, updated_at FROM users WHERE email = $1",
+    "SELECT id, name, email, password, role FROM users WHERE email = $1",
     [normalizedEmail]
   );
   const userWithPassword = result.rows[0];
@@ -158,8 +156,11 @@ var signupController = async (req, res, next) => {
     if (!parsed.success) {
       res.status(400).json({
         success: false,
-        message: "Validation failed",
-        errors: parsed.error.flatten().fieldErrors
+        message: "Validation Error",
+        errors: parsed.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message
+        }))
       });
       return;
     }
@@ -179,8 +180,11 @@ var loginController = async (req, res, next) => {
     if (!parsed.success) {
       res.status(400).json({
         success: false,
-        message: "Validation failed",
-        errors: parsed.error.flatten().fieldErrors
+        message: "Validation Error",
+        errors: parsed.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message
+        }))
       });
       return;
     }

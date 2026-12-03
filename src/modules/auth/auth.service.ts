@@ -40,17 +40,14 @@ export const signupUser = async (payload: SignupInput) => {
     [payload.name, normalizedEmail, hashedPassword, role],
   );
 
-  const user = result.rows[0];
-  const token = signToken({ id: user.id, role: user.role });
-
-  return { user, token };
+  return result.rows[0];
 };
 
 export const loginUser = async (payload: LoginInput) => {
   const normalizedEmail = payload.email.toLowerCase();
 
   const result = await pool.query(
-    "SELECT id, name, email, password, role, created_at, updated_at FROM users WHERE email = $1",
+    "SELECT id, name, email, password, role FROM users WHERE email = $1",
     [normalizedEmail],
   );
 
@@ -73,3 +70,4 @@ export const loginUser = async (payload: LoginInput) => {
 
   return { user, token };
 };
+ 

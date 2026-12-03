@@ -12,8 +12,11 @@ export const signupController = async (
     if (!parsed.success) {
       res.status(400).json({
         success: false,
-        message: "Validation failed",
-        errors: parsed.error.flatten().fieldErrors,
+        message: "Validation Error",
+        errors: parsed.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message,
+        })),
       });
       return;
     }
@@ -39,8 +42,11 @@ export const loginController = async (
     if (!parsed.success) {
       res.status(400).json({
         success: false,
-        message: "Validation failed",
-        errors: parsed.error.flatten().fieldErrors,
+        message: "Validation Error",
+        errors: parsed.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message,
+        })),
       });
       return;
     }
